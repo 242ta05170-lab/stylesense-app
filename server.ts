@@ -3,7 +3,6 @@ import 'dotenv/config';
 import express from 'express';
 import fs from 'fs';
 import path from 'path';
-import { createServer as createViteServer } from 'vite';
 import {
   AiConfigError,
   analyzeClothingImage,
@@ -16,7 +15,7 @@ import {
 } from './src/server/ai.ts';
 import type { ChatMessage, StylePreferences, WardrobeItem, WeatherInfo } from './src/types/stylesense.ts';
 
-const PORT = 3000;
+const PORT = Number(process.env.PORT) || 3000;
 const uploadsDir = path.resolve(process.cwd(), 'data', 'uploads');
 fs.mkdirSync(uploadsDir, { recursive: true });
 
@@ -324,7 +323,12 @@ async function startServer() {
     }
   });
 
+  app.use('/api', (_req, res) => {
+    res.status(404).json({ error: 'API route not found.' });
+  });
+
   if (process.env.NODE_ENV !== 'production') {
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',
