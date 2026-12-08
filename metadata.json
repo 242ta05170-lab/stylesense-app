@@ -1,0 +1,8 @@
+{
+  "name": "StyleSense",
+  "description": "Your Wardrobe. Your Style. Your AI Assistant. Personal AI-powered wardrobe management, outfit recommendations, color coordination, and smart travel packing.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

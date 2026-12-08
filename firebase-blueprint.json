@@ -1,0 +1,237 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user profile and account metadata stored at users/{userId}.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "avatarUrl": { "type": "string", "maxLength": 500 },
+        "location": { "type": "string", "maxLength": 120 },
+        "bio": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "email", "fullName", "createdAt", "updatedAt"]
+    },
+    "WardrobeItem": {
+      "title": "WardrobeItem",
+      "description": "A garment or accessory item owned by a user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "itemType": { "type": "string", "maxLength": 80 },
+        "color": { "type": "string", "minLength": 1, "maxLength": 50 },
+        "colorHex": { "type": "string", "maxLength": 16 },
+        "pattern": { "type": "string", "maxLength": 40 },
+        "season": { "type": "string", "maxLength": 40 },
+        "occasion": { "type": "string", "maxLength": 40 },
+        "style": { "type": "string", "maxLength": 40 },
+        "brand": { "type": "string", "maxLength": 80 },
+        "notes": { "type": "string", "maxLength": 600 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "wearCount": { "type": "integer" },
+        "lastWornAt": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "category", "color", "colorHex", "pattern", "season", "occasion", "style", "wearCount", "createdAt", "updatedAt"]
+    },
+    "SavedOutfit": {
+      "title": "SavedOutfit",
+      "description": "A composed or AI-recommended outfit saved by the user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "occasion": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "weather": { "type": "string", "maxLength": 40 },
+        "style": { "type": "string", "maxLength": 40 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "whyItWorks": { "type": "string", "maxLength": 1000 },
+        "occasionSuitability": { "type": "string", "maxLength": 600 },
+        "colorHarmony": { "type": "string", "maxLength": 600 },
+        "isFavorite": { "type": "boolean" },
+        "source": { "type": "string", "maxLength": 20 },
+        "itemIds": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "occasion", "weather", "style", "description", "isFavorite", "source", "itemIds", "createdAt", "updatedAt"]
+    },
+    "OutfitItem": {
+      "title": "OutfitItem",
+      "description": "Relational link between a saved outfit and a wardrobe item.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "outfitId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "wardrobeItemId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "slot": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "outfitId", "wardrobeItemId", "slot", "createdAt"]
+    },
+    "OutfitPlan": {
+      "title": "OutfitPlan",
+      "description": "A scheduled outfit assigned to a calendar date.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "outfitId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "planDate": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "notes": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "outfitId", "planDate", "createdAt", "updatedAt"]
+    },
+    "OutfitHistory": {
+      "title": "OutfitHistory",
+      "description": "Log entry recording an outfit or selected wardrobe garments worn on a specific date.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "outfitId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "occasion": { "type": "string", "maxLength": 40 },
+        "itemIds": { "type": "array" },
+        "wornDate": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "notes": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "itemIds", "wornDate", "createdAt"]
+    },
+    "StylePreferences": {
+      "title": "StylePreferences",
+      "description": "User fashion aesthetic, favorite/disliked colors, and styling goals.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "preferredStyles": { "type": "array" },
+        "favoriteColors": { "type": "array" },
+        "dislikedColors": { "type": "array" },
+        "preferredOccasions": { "type": "array" },
+        "aesthetic": { "type": "string", "maxLength": 200 },
+        "fitPreferences": { "type": "string", "maxLength": 200 },
+        "styleGoals": { "type": "string", "maxLength": 400 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "preferredStyles", "favoriteColors", "dislikedColors", "preferredOccasions", "aesthetic", "fitPreferences", "styleGoals", "updatedAt"]
+    },
+    "PackingTrip": {
+      "title": "PackingTrip",
+      "description": "Smart travel trip metadata and daily capsule outfit plan.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "destination": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "startDate": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "endDate": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "expectedWeather": { "type": "string", "maxLength": 40 },
+        "tripType": { "type": "string", "maxLength": 60 },
+        "activities": { "type": "string", "maxLength": 400 },
+        "dailyPlan": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "destination", "startDate", "endDate", "expectedWeather", "tripType", "dailyPlan", "createdAt", "updatedAt"]
+    },
+    "PackingItem": {
+      "title": "PackingItem",
+      "description": "Packing checklist item linked to a travel trip.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "tripId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "wardrobeItemId": { "type": "string", "maxLength": 128 },
+        "itemName": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "category": { "type": "string", "maxLength": 40 },
+        "isPacked": { "type": "boolean" },
+        "notes": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "tripId", "itemName", "category", "isPacked", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Message in a StyleSense AI stylist conversation.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sessionId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "role": { "type": "string", "enum": ["user", "assistant"], "maxLength": 20 },
+        "content": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "referencedItemIds": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "sessionId", "role", "content", "referencedItemIds", "createdAt"]
+    },
+    "NotificationPreferences": {
+      "title": "NotificationPreferences",
+      "description": "User reminder and notification preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "plannedOutfitReminders": { "type": "boolean" },
+        "travelPackingReminders": { "type": "boolean" },
+        "dailyOutfitSuggestions": { "type": "boolean" },
+        "weeklySummary": { "type": "boolean" },
+        "reminderTime": { "type": "string", "maxLength": 10 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "plannedOutfitReminders", "travelPackingReminders", "dailyOutfitSuggestions", "weeklySummary", "reminderTime", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile document keyed by Firebase Auth UID."
+    },
+    "/users/{userId}/wardrobeItems/{itemId}": {
+      "schema": { "$ref": "#/entities/WardrobeItem" },
+      "description": "Digital wardrobe garment items owned by the user."
+    },
+    "/users/{userId}/savedOutfits/{outfitId}": {
+      "schema": { "$ref": "#/entities/SavedOutfit" },
+      "description": "Saved and favorite outfit combinations owned by the user."
+    },
+    "/users/{userId}/outfitItems/{entryId}": {
+      "schema": { "$ref": "#/entities/OutfitItem" },
+      "description": "Individual garment slots linking savedOutfits to wardrobeItems."
+    },
+    "/users/{userId}/outfitPlans/{planId}": {
+      "schema": { "$ref": "#/entities/OutfitPlan" },
+      "description": "Weekly calendar outfit assignments owned by the user."
+    },
+    "/users/{userId}/outfitHistory/{historyId}": {
+      "schema": { "$ref": "#/entities/OutfitHistory" },
+      "description": "Wear logs for outfits worn by the user."
+    },
+    "/users/{userId}/stylePreferences/{prefId}": {
+      "schema": { "$ref": "#/entities/StylePreferences" },
+      "description": "User style profile preferences (default document id: default)."
+    },
+    "/users/{userId}/packingTrips/{tripId}": {
+      "schema": { "$ref": "#/entities/PackingTrip" },
+      "description": "Smart packing travel plans owned by the user."
+    },
+    "/users/{userId}/packingTrips/{tripId}/packingItems/{itemId}": {
+      "schema": { "$ref": "#/entities/PackingItem" },
+      "description": "Interactive packing checklist items for a specific trip."
+    },
+    "/users/{userId}/chatHistory/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Conversational stylist chat messages owned by the user."
+    },
+    "/users/{userId}/notificationPreferences/{prefId}": {
+      "schema": { "$ref": "#/entities/NotificationPreferences" },
+      "description": "User notification reminder settings (default document id: default)."
+    }
+  }
+}
